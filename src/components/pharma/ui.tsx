@@ -1,0 +1,14 @@
+import type {ReactNode} from 'react';
+import {ArrowUpRight,ShieldCheck,Plus,X,LoaderCircle} from 'lucide-react';
+import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription} from '@/components/ui/dialog';
+import {compliance} from '@/lib/pharma';
+export function PageHeading({eyebrow,title,description,action}:{eyebrow?:string;title:string;description:string;action?:ReactNode}){return <div className="page-heading"><div>{eyebrow&&<span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1><p>{description}</p></div>{action}</div>;}
+export function Panel({children,className=''}:{children:ReactNode;className?:string}){return <section className={`panel ${className}`}>{children}</section>;}
+export function Badge({children,tone='blue'}:{children:ReactNode;tone?:string}){return <span className={`badge badge-${tone}`}>{children}</span>;}
+export function Status({status}:{status:string}){return <Badge tone={status==='Active'||status==='Completed'?'green':status==='Draft'?'gray':'blue'}><span className="status-dot"/>{status||'Draft'}</Badge>;}
+export function Compliance(){return <div className="compliance"><ShieldCheck size={17}/><p>{compliance}</p></div>;}
+export function Empty({title,description,action}:{title:string;description:string;action?:ReactNode}){return <div className="empty"><div className="empty-icon"><Plus/></div><h3>{title}</h3><p>{description}</p>{action}</div>;}
+export function Busy(){return <div className="empty" role="status"><LoaderCircle className="spin"/><p>Loading your workspace…</p></div>;}
+export function Modal({open,onClose,title,description,children}:{open:boolean;onClose:()=>void;title:string;description:string;children:ReactNode}){return <Dialog open={open} onOpenChange={v=>!v&&onClose()}><DialogContent className="pharma-dialog"><DialogHeader><DialogTitle>{title}</DialogTitle><DialogDescription>{description}</DialogDescription></DialogHeader>{children}</DialogContent></Dialog>;}
+export function Field({label,name,type='text',value,onChange,options,required=false,multiline=false}:{label:string;name:string;type?:string;value:string;onChange:(v:string)=>void;options?:string[];required?:boolean;multiline?:boolean}){return <label className="field" htmlFor={name}><span>{label}{required&&<b> *</b>}</span>{options?<select id={name} value={value} onChange={e=>onChange(e.target.value)}>{options.map(option=><option key={option}>{option}</option>)}</select>:multiline?<textarea id={name} required={required} maxLength={12000} rows={4} value={value} onChange={e=>onChange(e.target.value)}/>:<input id={name} type={type} required={required} maxLength={type==='text'?300:undefined} min={type==='number'?0:undefined} step={type==='number'?'0.01':undefined} value={value} onChange={e=>onChange(e.target.value)}/>}</label>;}
+export function Arrow(){return <ArrowUpRight size={17}/>;}
