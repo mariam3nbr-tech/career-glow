@@ -1,26 +1,18 @@
-# Screenshot Spark Replica
+# Career Glow
 
-Implement exactly the screenshot and nothing else
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://screenshot-spark-replica-5999.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/c4931005-55be-44b9-916a-619af6204c20).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+PharmaMind AI workspace for pharmaceutical marketing planning, campaigns, content, personas, competitor analysis, and reports.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
 npm run dev
 ```
+
+Copy `.env.example` to `.env` and fill in the Supabase project values before running the app locally.
+
+## Supabase
+
+The application schema is in [`supabase/schema.sql`](supabase/schema.sql). It includes the workspace tables, signup profile trigger, indexes, and row-level security policies.
+
+All pharmaceutical promotional content must be reviewed and approved by qualified medical, legal, and regulatory professionals before publication. No patient data.
