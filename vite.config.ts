@@ -15,4 +15,8 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Vercel needs Nitro's Vercel runtime rather than Lovable's Cloudflare default.
+  nitro: {
+    preset: "vercel",
+  },
 });
